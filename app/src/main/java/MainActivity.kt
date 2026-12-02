@@ -1,10 +1,11 @@
-package dz.herfati.app
+
+
+    package dz.herfati.app
 
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
-import android.view.View
 import android.widget.*
 
 class MainActivity : Activity() {
@@ -25,25 +26,12 @@ class MainActivity : Activity() {
     }
 
     private fun home() {
-        val layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.gravity = Gravity.CENTER
-        layout.setPadding(25, 30, 25, 30)
-        layout.setBackgroundColor(Color.WHITE)
-
-        val title = TextView(this)
-        title.text = "حرفتي DZ"
-        title.textSize = 32f
-        title.setTextColor(green)
-        title.gravity = Gravity.CENTER
-
-        layout.addView(title)
+        val layout = createLayout("حرفتي DZ")
 
         val subtitle = TextView(this)
         subtitle.text = "منصة تجمع الحرفيين والزبائن في الجزائر"
         subtitle.textSize = 17f
         subtitle.gravity = Gravity.CENTER
-        subtitle.setPadding(0, 20, 0, 30)
         layout.addView(subtitle)
 
         addButton(layout, "طلب خدمة") { customerPage() }
@@ -51,25 +39,6 @@ class MainActivity : Activity() {
         addButton(layout, "شراء النقاط") { paymentPage() }
 
         setContentView(layout)
-    }
-
-    private fun addButton(
-        layout: LinearLayout,
-        text: String,
-        action: () -> Unit
-    ) {
-        val button = Button(this)
-        button.text = text
-        button.setTextColor(Color.WHITE)
-        button.setBackgroundColor(green)
-        button.setOnClickListener { action() }
-
-        val params = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            60
-        )
-        params.setMargins(0, 10, 0, 10)
-        layout.addView(button, params)
     }
 
     private fun customerPage() {
@@ -95,7 +64,7 @@ class MainActivity : Activity() {
         addButton(layout, "إرسال الطلب") {
             Toast.makeText(
                 this,
-                "تم تجهيز الطلب، نحتاج ربط قاعدة البيانات",
+                "إرسال الطلب يحتاج ربط قاعدة البيانات",
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -154,17 +123,37 @@ class MainActivity : Activity() {
     private fun createLayout(titleText: String): LinearLayout {
         val layout = LinearLayout(this)
         layout.orientation = LinearLayout.VERTICAL
+        layout.gravity = Gravity.CENTER_HORIZONTAL
         layout.setPadding(20, 25, 20, 25)
         layout.setBackgroundColor(Color.WHITE)
 
         val title = TextView(this)
         title.text = titleText
-        title.textSize = 26f
+        title.textSize = 28f
         title.setTextColor(green)
         title.gravity = Gravity.CENTER
         title.setPadding(0, 0, 0, 25)
 
         layout.addView(title)
         return layout
+    }
+
+    private fun addButton(
+        layout: LinearLayout,
+        text: String,
+        action: () -> Unit
+    ) {
+        val button = Button(this)
+        button.text = text
+        button.setTextColor(Color.WHITE)
+        button.setBackgroundColor(green)
+        button.setOnClickListener { action() }
+
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            60
+        )
+        params.setMargins(0, 10, 0, 10)
+        layout.addView(button, params)
     }
 }
